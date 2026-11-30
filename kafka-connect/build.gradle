@@ -246,9 +246,6 @@ project(':iceberg-kafka-connect:iceberg-kafka-connect-runtime') {
     implementation("org.apache.thrift:libthrift:0.16.0") {
       transitive = false
     }
-    implementation("org.apache.thrift:libfb303:0.9.3") {
-      transitive = false
-    }
     implementation("org.apache.hadoop:hadoop-mapreduce-client-core:3.4.3.3-4.5.0-1") {
       transitive = false
       exclude group: "org.apache.iceberg"
