@@ -243,7 +243,7 @@ project(':iceberg-kafka-connect:iceberg-kafka-connect-runtime') {
     implementation("org.apache.hive.shims:hive-shims-0.23:2.3.10.4-4.5.0-1") {
       transitive = false
     }
-    implementation("org.apache.thrift:libthrift:0.16.0") {
+    implementation("org.apache.thrift:libthrift:0.25.0") {
       transitive = false
     }
     implementation("org.apache.hadoop:hadoop-mapreduce-client-core:3.4.3.3-4.5.0-1") {
