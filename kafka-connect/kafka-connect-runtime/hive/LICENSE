@@ -1574,9 +1574,9 @@ License (from POM): The Apache Software License, Version 2.0 - http://www.apache
 
 --------------------------------------------------------------------------------
 
-Group: org.apache.thrift  Name: libthrift  Version: 0.14.1
+Group: org.apache.thrift  Name: libthrift  Version: 0.25.0
 Project URL (from POM): http://thrift.apache.org
-License (from POM): The Apache Software License, Version 2.0 - http://www.apache.org/licenses/LICENSE-2.0.txt
+License (from POM): The Apache Software License, Version 2.0 - https://www.apache.org/licenses/LICENSE-2.0.txt
 
 --------------------------------------------------------------------------------
 
