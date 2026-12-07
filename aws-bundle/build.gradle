@@ -63,6 +63,12 @@ project(":iceberg-aws-bundle") {
     relocate 'io.netty', 'org.apache.iceberg.aws.shaded.io.netty'
   }
 
+  configurations {
+    runtimeClasspath {
+      exclude group: 'software.amazon.awssdk', module: 'apache5-client'
+    }
+  }
+
   jar {
     enabled = false
   }
