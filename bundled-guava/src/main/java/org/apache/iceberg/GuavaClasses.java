@@ -42,6 +42,7 @@ import com.google.common.collect.Maps;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.Multimaps;
 import com.google.common.collect.Ordering;
+import com.google.common.collect.Queues;
 import com.google.common.collect.Sets;
 import com.google.common.collect.Streams;
 import com.google.common.hash.HashFunction;
@@ -52,6 +53,7 @@ import com.google.common.io.Files;
 import com.google.common.io.Resources;
 import com.google.common.primitives.Bytes;
 import com.google.common.primitives.Ints;
+import com.google.common.primitives.UnsignedBytes;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
 
@@ -86,6 +88,7 @@ public class GuavaClasses {
     Multimap.class.getName();
     Multimaps.class.getName();
     Ordering.class.getName();
+    Queues.class.getName();
     Sets.class.getName();
     Streams.class.getName();
     Hasher.class.getName();
@@ -101,5 +104,6 @@ public class GuavaClasses {
     Suppliers.class.getName();
     Stopwatch.class.getName();
     Ints.class.getName();
+    UnsignedBytes.class.getName();
   }
 }

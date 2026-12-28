@@ -25,6 +25,10 @@ project(":iceberg-gcp-bundle") {
 
   dependencies {
     implementation platform(libs.google.libraries.bom)
+    implementation platform(libs.cloud.jackson.bom)
+    implementation platform(libs.cloud.netty.bom)
+    implementation platform(libs.cloud.grpc.bom)
+    implementation libs.guava.guava
     implementation "com.google.cloud:google-cloud-storage"
     implementation "com.google.cloud:google-cloud-bigquery"
     implementation "com.google.cloud:google-cloud-core"
