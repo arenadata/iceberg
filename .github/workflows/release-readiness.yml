@@ -17,13 +17,6 @@
 # under the License.
 #
 
-# Projects that run a license check (apache-rat in Apache forks): keep the project's own license header above this comment, copied from publish.yml.
-# Thin wrapper to place in the project at .github/workflows/release-readiness.yml. It must exist on the default
-# branch (GitHub dispatches from there) and on every line branch: ADRM dispatches it on the line branch itself
-# in mode=inspect to learn the declared project version of the branch head, in mode=dependencies to read the
-# resolved dependency graph of the branch head from the build and in mode=history to find the commits of older line
-# branches that the branch head lacks.
-# Pin the reusable workflow to a commit SHA of adrm-checks once it is published.
 name: Release readiness
 run-name: ${{ inputs.mode == 'inspect' && 'line' || inputs.mode == 'dependencies' && 'dependencies' || inputs.mode == 'history' && 'history' || 'publication' }} / ${{ inputs.request_id }}
 on:
@@ -63,12 +56,6 @@ jobs:
       line_version: ${{ inputs.line_version }}
       expected_head_sha: ${{ inputs.expected_head_sha }}
       compare_refs: ${{ inputs.compare_refs }}
-      # mode=dependencies: static values of this project, copied from its publisher workflow (flags and profiles
-      # only, no goals or tasks). Maven: the publisher's JDK (JDK-activated profiles change the graph). Gradle: the
-      # highest JDK the publisher uses. The build runs in eclipse-temurin:<java_version>-jdk (java_distribution:
-      # temurin only). maven_server_ids: the ids of the repositories the build reads from GitHub Packages; they get the
-      # workflow token and resolve from https://maven.pkg.github.com/<owner>/*. maven_mirrors (`<id> <https url>` per
-      # line) points other ids at one registry, for an id that names two hosts across the modules.
       build_tool: gradle
       build_command: ./gradlew
       java_version: '21'
@@ -78,6 +65,3 @@ jobs:
         -DflinkVersions= -DsparkVersions=3.4 -DscalaVersion=2.13 -DkafkaVersions=
         -DflinkVersions= -DsparkVersions=3.5 -DscalaVersion=2.13 -DkafkaVersions=
         -DflinkVersions=2.2 -DsparkVersions= -DkafkaVersions=
-      # mode=history: the upstream repository whose release tags bound the comparison (default: the root of the fork
-      # network, e.g. apache/hadoop for arenadata/hadoop) and paths that differ between line branches by design
-      # (.github/ and .readiness/ always do). Set them only when the defaults are wrong.
